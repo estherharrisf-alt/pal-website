@@ -202,11 +202,11 @@
   [data-rise="done"] { transition: opacity 0.55s ease-out, transform 0.55s var(--ease-calm); }
   .enter { animation: enter 0.6s var(--ease-calm) both; }
   .enter-photo { animation: enter-photo 0.7s var(--ease-calm) both; }
-  .grow { transform-origin: bottom; animation: grow 0.5s var(--ease-calm) both; }
+  .bar { transform-origin: bottom; animation: bar-up 0.5s var(--ease-calm) both; }
   dialog[open] { animation: sheet 0.28s var(--ease-calm); }
   @keyframes enter { from { transform: translateY(18px); } }
   @keyframes enter-photo { from { transform: translateY(14px) scale(1.012); } }
-  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes bar-up { from { transform: scaleY(0); } }
   @keyframes sheet { from { opacity: 0; transform: translateY(14px); } }
 }
 @media (prefers-reduced-motion: reduce) {
