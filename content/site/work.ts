@@ -2,7 +2,7 @@ import type { PhotoKey } from "./photos";
 
 export const workIntro = {
   title: "Out in the community, alongside families.",
-  text: "From market stalls to training rooms, we bring child health to the places where people already are.",
+  intro: "From market stalls to training rooms, we bring child health to the places where people already are.",
 } as const;
 
 export const champions = {
