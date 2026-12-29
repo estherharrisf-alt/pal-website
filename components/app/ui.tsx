@@ -102,16 +102,16 @@ export function Details({ items }: { items: readonly (readonly [string, React.Re
 
 export function Panel({ items, action }: { items: readonly { label: string; value: string; big?: boolean }[]; action: React.ReactNode }) {
   return (
-    <div className="on-dark grid items-end gap-x-8 gap-y-5 rounded-lg bg-navy p-5 text-white sm:p-7 md:grid-cols-[1.1fr_auto_auto_auto] lg:grid-cols-[1.3fr_1fr_1fr_auto]">
+    <div className="on-dark grid items-end gap-x-8 gap-y-5 rounded-lg bg-navy p-5 text-white sm:p-7 md:grid-cols-[1fr_auto_auto_auto] md:gap-x-5 md:p-6 xl:p-7 xl:grid-cols-[1.3fr_1fr_1fr_auto] xl:gap-x-8">
       <dl className="contents">
         {items.map((i) => (
           <div key={i.label} className={i.big ? "" : "flex items-baseline justify-between gap-4 border-t border-[#4a5f96] pt-4 md:block md:border-0 md:pt-0"}>
-            <dt className="text-base text-ondark">{i.label}</dt>
-            <dd className={i.big ? "text-[2.75rem] font-extrabold leading-none tracking-tight" : "text-xl font-bold leading-snug"}>{i.value}</dd>
+            <dt className="whitespace-nowrap text-base text-ondark">{i.label}</dt>
+            <dd className={i.big ? "text-[2.75rem] font-extrabold leading-none tracking-tight" : "whitespace-nowrap text-xl font-bold leading-snug md:text-[1.0625rem] xl:text-xl"}>{i.value}</dd>
           </div>
         ))}
       </dl>
-      {action}
+      <div className="grid whitespace-nowrap">{action}</div>
     </div>
   );
 }

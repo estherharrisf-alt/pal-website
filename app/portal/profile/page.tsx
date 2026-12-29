@@ -14,7 +14,7 @@ export default function Profile() {
       </ScreenHead>
       <div className="grid items-start gap-x-14 gap-y-7 md:grid-cols-[13rem_minmax(0,1fr)]">
         <div aria-hidden="true" className="flex aspect-square w-32 flex-col items-center justify-center rounded-md bg-[#e3eaf7] text-[0.95rem] text-ink2 md:w-full">
-          <span className="text-5xl font-extrabold leading-tight tracking-tighter text-[#5a70a8]">01</span>
+          <span className="text-5xl font-extrabold leading-tight tracking-tighter text-[#5a70a8]">{me.name.split(" ").map((w) => w[0])}</span>
           Sample photo
         </div>
         <Details
@@ -23,7 +23,7 @@ export default function Profile() {
             ["Member number", me.number],
             ["Profession", me.profession],
             ["Category", `Sample category ${me.category}`],
-            ["Place of work", "Sample Clinic 01"],
+            ["Place of work", "Sample clinic"],
             ["County", me.county],
             ["Phone", "[Sample phone]"],
             ["Email", "[Sample email]"],

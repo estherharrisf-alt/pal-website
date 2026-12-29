@@ -63,8 +63,8 @@ export function MonthsTable() {
         { id: "dues", label: "Dues", kind: "number", wide: true, end: true, sort: (m) => m.dues, cell: (m) => usd(m.dues) },
         { id: "donations", label: "Donations", kind: "number", wide: true, end: true, sort: (m) => m.donations, cell: (m) => usd(m.donations) },
         { id: "fees", label: "Event fees", kind: "number", wide: true, end: true, sort: (m) => m.fees, cell: (m) => usd(m.fees) },
-        { id: "income", label: "Income", kind: "number", end: true, sort: (m) => m.income, cell: (m) => <><span className="text-ink2 @min-[50rem]:hidden">In </span>{usd(m.income)}</> },
-        { id: "expenses", label: "Expenses", kind: "number", end: true, sort: (m) => m.expenses, cell: (m) => <><span className="text-ink2 @min-[50rem]:hidden">Out </span>{usd(m.expenses)}</> },
+        { id: "income", label: "Income", kind: "number", end: true, sort: (m) => m.income, cell: (m) => <><span className="text-ink2 @min-[40rem]:hidden">In </span>{usd(m.income)}</> },
+        { id: "expenses", label: "Expenses", kind: "number", end: true, sort: (m) => m.expenses, cell: (m) => <><span className="text-ink2 @min-[40rem]:hidden">Out </span>{usd(m.expenses)}</> },
       ]}
       totals={() => (
         <p className="flex flex-wrap justify-between gap-x-6 tabular-nums">
@@ -93,9 +93,9 @@ export function RegistrationsTable() {
       columns={[
         { id: "person", label: "Name", sort: (r) => r.person, cell: (r) => r.person },
         { id: "event", label: "Event", wide: true, sort: (r) => r.event, cell: (r) => r.event },
-        { id: "profession", label: "Profession", wide: true, sort: (r) => r.profession, cell: (r) => r.profession },
-        { id: "date", label: "Registered", kind: "date", wide: true, sort: (r) => r.registeredOn, cell: (r) => shortDate(r.registeredOn) },
-        { id: "fee", label: "Fee", kind: "number", wide: true, end: true, sort: (r) => r.fee, cell: (r) => usd(r.fee) },
+        { id: "profession", label: "Profession", wide: "extra", sort: (r) => r.profession, cell: (r) => r.profession },
+        { id: "date", label: "Registered", kind: "date", wide: true, sort: (r) => r.registeredOn, cell: (r) => <span className="whitespace-nowrap">{shortDate(r.registeredOn)}</span> },
+        { id: "fee", label: "Fee", kind: "number", wide: "extra", end: true, sort: (r) => r.fee, cell: (r) => usd(r.fee) },
         { id: "payment", label: "Payment", sort: (r) => r.payment, cell: (r) => <Status>{r.payment}</Status> },
       ]}
       totals={(found) => {

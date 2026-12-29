@@ -1,5 +1,6 @@
 // Every person here is invented. Never put a real PAL member in this file.
-import { iso, two, type IsoDate } from "./format";
+// The names were made up for this demo. PAL should confirm none matches a real member.
+import { iso, type IsoDate } from "./format";
 
 export type MemberStatus = "Active" | "Due soon" | "Overdue" | "Pending";
 export type Category = "A" | "B" | "C";
@@ -21,6 +22,18 @@ export type Member = {
 export const DUES: Record<Category, number> = { A: 100, B: 60, C: 25 };
 export const MEMBER_STATUSES: readonly MemberStatus[] = ["Active", "Due soon", "Overdue", "Pending"];
 
+const NAMES = [
+  "Comfort Yarwoe", "Emmanuel Dolopei", "Hawa Sirtor", "Prince Karmbor", "Blessing Togbah", "Joseph Nyankun",
+  "Princess Weedor", "Moses Kpangbai", "Tenneh Garwolo", "Faith Zayzay", "Abraham Fahnlo", "Musu Kerkulah",
+  "Samuel Tweahway", "Victoria Gonkarnue", "Alfred Barclue", "Kebbeh Mulbah", "Daniel Sonpon", "Patience Juahgbe",
+  "Lamin Korvah", "Ruth Nimely", "Otis Paygar", "Fatu Dukuly", "Nathaniel Gaye", "Garmai Flomo",
+  "Decontee Wleh", "Stephen Kollie", "Miatta Sherif", "George Tarpeh", "Lorpu Yeanay", "Benedict Suah",
+  "Janet Quiqui", "Varney Massaquoi", "Siah Tengbeh", "Trokon Pewee", "Annie Zubah", "Jerome Saydee",
+  "Korto Binda", "Peter Gbarbea", "Grace Kpadeh", "Amos Teah", "Nowai Kpanan", "Francis Wiah",
+  "Mariama Kanneh", "Thomas Nagbe", "Helena Barwor", "Momolu Sando", "Josephine Karnga", "Eric Geeplay",
+] as const;
+export const ADMIN_NAME = "Naomi Vesselee";
+
 const COUNTIES = [
   "Montserrado", "Montserrado", "Margibi", "Montserrado", "Bong", "Nimba",
   "Montserrado", "Grand Bassa", "Lofa", "Montserrado", "Maryland", "Grand Gedeh",
@@ -34,7 +47,7 @@ const PENDING = new Set([45, 46, 47, 48]);
 const OVERDUE = new Set([7, 15, 22, 31, 39]);
 const DUE_SOON = new Set([1, 9, 14, 20, 28, 36, 43]);
 
-export const members: readonly Member[] = Array.from({ length: 48 }, (_, k) => {
+export const members: readonly Member[] = NAMES.map((name, k) => {
   const id = k + 1;
   const category = "AABACABACB"[k % 10] as Category;
   const status: MemberStatus = PENDING.has(id)
@@ -49,7 +62,7 @@ export const members: readonly Member[] = Array.from({ length: 48 }, (_, k) => {
   const lapsedMonth = 9 + (id % 3);
   return {
     id,
-    name: `Sample Member ${two(id)}`,
+    name,
     number: `PAL-S${String(id).padStart(3, "0")}`,
     category,
     profession: PROFESSIONS[category][id % PROFESSIONS[category].length]!,

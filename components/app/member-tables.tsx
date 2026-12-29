@@ -36,10 +36,10 @@ function MembersTable({ status = "" }: { status?: string }) {
         under={(m) => `${m.profession}, ${m.county}`}
         columns={[
           { id: "name", label: "Member", sort: (m) => m.name, cell: (m) => <RowButton onClick={() => setOpen(m)}>{m.name}</RowButton> },
-          { id: "number", label: "Number", wide: true, sort: (m) => m.number, cell: (m) => m.number },
+          { id: "number", label: "Number", wide: "extra", sort: (m) => m.number, cell: (m) => m.number },
           { id: "profession", label: "Profession", wide: true, sort: (m) => m.profession, cell: (m) => m.profession },
-          { id: "county", label: "County", wide: true, sort: (m) => m.county, cell: (m) => m.county },
-          { id: "renews", label: "Renews", kind: "date", wide: true, sort: (m) => m.renews, cell: (m) => (m.renews ? shortDate(m.renews) : "Not started") },
+          { id: "county", label: "County", wide: "extra", sort: (m) => m.county, cell: (m) => m.county },
+          { id: "renews", label: "Renews", kind: "date", wide: true, sort: (m) => m.renews, cell: (m) => <span className="whitespace-nowrap">{m.renews ? shortDate(m.renews) : "Not started"}</span> },
           { id: "dues", label: "Dues", kind: "number", wide: true, end: true, sort: (m) => m.dues, cell: (m) => usd(m.dues) },
           { id: "status", label: "Status", sort: (m) => m.status, cell: (m) => <Status>{m.status}</Status> },
         ]}

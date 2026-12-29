@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { me } from "@/content/sample/me";
+import { ADMIN_NAME } from "@/content/sample/members";
 import { site } from "@/content/site/general";
 import { Icon, type IconName } from "../icons";
 import { SampleTag } from "../site";
@@ -10,7 +12,7 @@ type Tab = readonly [href: string, label: string, icon: IconName];
 const areas = {
   member: {
     name: "Member portal",
-    user: "Sample Member 01",
+    user: me.name,
     other: ["/dashboard", "View as an administrator"],
     tabs: [
       ["/portal", "Overview", "home"],
@@ -22,7 +24,7 @@ const areas = {
   },
   admin: {
     name: "Management",
-    user: "Sample Administrator",
+    user: `${ADMIN_NAME}, administrator`,
     other: ["/portal", "View as a member"],
     tabs: [
       ["/dashboard", "Overview", "home"],
@@ -86,7 +88,7 @@ export function AppShell({ area, children }: { area: keyof typeof areas; childre
           {children}
         </main>
         <footer className="mx-5 border-t border-line pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-5 text-[0.95rem] text-ink2 sm:mx-8 lg:mx-12 lg:pb-8">
-          {site.conceptLabel}. Sample data only.
+          {site.conceptLabel}. Sample data only. Every name and amount is invented.
         </footer>
       </div>
 

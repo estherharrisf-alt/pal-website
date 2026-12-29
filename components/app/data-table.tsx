@@ -10,8 +10,8 @@ export type Column<T> = {
   kind?: "text" | "number" | "date";
   sort: (row: T) => SortValue;
   cell: (row: T) => React.ReactNode;
-  /** On phones, columns marked wide are left out and shown in the line under the name */
-  wide?: boolean;
+  /** Left out on phones, where the line under the name says it. "extra" columns also wait for a large screen. */
+  wide?: boolean | "extra";
   end?: boolean;
 };
 export type Filter<T> = {
@@ -110,7 +110,7 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
         {
           <div className={search ? "flex w-full flex-wrap items-end gap-2.5" : "contents"}>
             {search && (
-              <div className="relative min-w-0 flex-1 @min-[50rem]:max-w-sm">
+              <div className="relative min-w-0 flex-1 @min-[40rem]:max-w-sm">
                 <label htmlFor={`${id}q`} className="sr-only">
                   {search.label}
                 </label>
@@ -136,15 +136,15 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
               aria-controls={`${id}panel`}
               aria-label={`${selects.length ? "Filter and sort" : "Sort"}${picked ? `, ${picked} chosen` : ""}`}
               onClick={() => setPanel(!panel)}
-              className="field flex w-auto flex-none items-center gap-2 px-3.5 font-semibold @min-[50rem]:hidden"
+              className="field flex w-auto flex-none items-center gap-2 px-3.5 font-semibold @min-[40rem]:hidden"
             >
               <Icon name="filter" className="max-[22.4rem]:hidden" />
               {selects.length ? "Filter" : "Sort"}
               {picked > 0 && <span className="rounded bg-navy px-2 text-white">{picked}</span>}
             </button>
-            <div id={`${id}panel`} className={`${panel ? "grid" : "hidden"} order-last w-full grid-cols-1 gap-3 rounded-lg bg-pale p-4 min-[24rem]:grid-cols-2 @min-[50rem]:contents`}>
+            <div id={`${id}panel`} className={`${panel ? "grid" : "hidden"} order-last w-full grid-cols-1 gap-3 rounded-lg bg-pale p-4 min-[24rem]:grid-cols-2 @min-[40rem]:contents`}>
               {selects.map((f) => (
-                <div key={f.id} className="min-w-0 @min-[50rem]:w-44">
+                <div key={f.id} className="min-w-0 @min-[40rem]:w-40 @min-[50rem]:w-44">
                   <label htmlFor={`${id}${f.id}`} className="mb-1 block text-[0.95rem] font-semibold text-ink2">
                     {f.label}
                   </label>
@@ -156,7 +156,7 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
                   </select>
                 </div>
               ))}
-              <div className="col-span-full min-w-0 @min-[50rem]:hidden">
+              <div className="col-span-full min-w-0 @min-[40rem]:hidden">
                 <label htmlFor={`${id}sort`} className="mb-1 block text-[0.95rem] font-semibold text-ink2">
                   Sort by
                 </label>
@@ -212,23 +212,23 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
       {found.length === 0 ? (
         <p className="border-y border-line py-10 text-center text-ink2">Try another word, or clear the filters to see everything.</p>
       ) : (
-        <table className="w-full border-b border-line text-left @max-[50rem]:border-t">
+        <table className="w-full border-b border-line text-left @max-[40rem]:border-t">
           <caption className="sr-only">{caption}</caption>
-          <thead className="@max-[50rem]:sr-only">
+          <thead className="@max-[40rem]:sr-only">
             <tr className="border-b-2 border-navy">
               {columns.map((c) => {
                 const on = sort[0] === c.id;
                 return (
-                  <th key={c.id} scope="col" aria-sort={on ? (sort[1] === "asc" ? "ascending" : "descending") : undefined} className="pr-5 align-bottom last:pr-0">
+                  <th key={c.id} scope="col" aria-sort={on ? (sort[1] === "asc" ? "ascending" : "descending") : undefined} className={`pr-4 align-bottom last:pr-0 @min-[50rem]:pr-5 ${c.wide === "extra" ? "@min-[40rem]:@max-[50rem]:hidden" : ""}`}>
                     {/* Phones sort from the menu above, so the header there is only read out */}
-                    <span className="@min-[50rem]:hidden">{c.label}</span>
+                    <span className="@min-[40rem]:hidden">{c.label}</span>
                     <button
                       type="button"
                       onClick={() => {
                         setSort([c.id, on ? (sort[1] === "asc" ? "desc" : "asc") : c.kind === "text" || !c.kind ? "asc" : "desc"]);
                         setPage(1);
                       }}
-                      className={`hidden min-h-11 w-full items-center gap-1 whitespace-nowrap @min-[50rem]:flex text-base font-bold ${c.end ? "justify-end" : ""}`}
+                      className={`hidden min-h-11 w-full items-center gap-1 whitespace-nowrap @min-[40rem]:flex text-base font-bold ${c.end ? "justify-end" : ""}`}
                     >
                       {c.label}
                       <Icon name={on ? (sort[1] === "asc" ? "up" : "down") : "sort"} size={18} className={on ? "text-red" : "text-[#7a89ae]"} />
@@ -244,10 +244,10 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
                 {columns.map((c, i) => (
                   <td
                     key={c.id}
-                    className={`pr-5 align-middle leading-snug last:pr-0 @max-[50rem]:py-2.5 @max-[50rem]:last:text-right @min-[50rem]:py-2.5 ${c.end ? "text-right tabular-nums" : ""} ${c.wide ? "@max-[50rem]:hidden" : ""} ${i === 0 ? "font-semibold" : "text-base"}`}
+                    className={`pr-4 align-middle @min-[50rem]:pr-5 leading-snug last:pr-0 @max-[40rem]:py-2.5 @max-[40rem]:last:text-right @min-[40rem]:py-2.5 ${c.end ? "text-right tabular-nums" : ""} ${c.wide === "extra" ? "@max-[50rem]:hidden" : c.wide ? "@max-[40rem]:hidden" : ""} ${i === 0 ? "font-semibold" : "text-base"}`}
                   >
                     {c.cell(r)}
-                    {i === 0 && under && <span className="block text-base font-normal leading-snug text-ink2 @min-[50rem]:hidden">{under(r)}</span>}
+                    {i === 0 && under && <span className="block text-base font-normal leading-snug text-ink2 @min-[40rem]:hidden">{under(r)}</span>}
                   </td>
                 ))}
               </tr>
@@ -260,14 +260,14 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
 
       {found.length > Math.min(pageSize, size) && (
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <nav aria-label={`${caption}: pages`} className="flex w-full items-center justify-between gap-2 sm:w-auto">
+          <nav aria-label={`${caption}: pages`} className="flex w-full items-center justify-between gap-2 @min-[35rem]:w-auto @min-[35rem]:justify-start">
             <button type="button" disabled={at === 1} onClick={() => go(at - 1)} className="btn btn-line btn-small">
               Previous
             </button>
-            <span className="text-base font-semibold tabular-nums sm:hidden">
+            <span className="text-base font-semibold tabular-nums @min-[35rem]:px-3 @min-[40rem]:hidden">
               Page {at} of {pages}
             </span>
-            <span className="hidden gap-1 sm:flex">
+            <span className="hidden gap-1 @min-[40rem]:flex">
               {pageList(at, pages).map((p, i) =>
                 p === 0 ? (
                   <span key={`gap${i}`} aria-hidden="true" className="flex min-w-8 items-center justify-center">…</span>
@@ -290,8 +290,11 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
             </button>
           </nav>
           <label className="flex items-center gap-2.5 text-base text-ink2">
-            Rows on each page
+            <span>
+              Rows <span className="@min-[40rem]:@max-[50rem]:hidden">on each page</span>
+            </span>
             <select
+              aria-label="Rows on each page"
               value={size}
               onChange={(e) => {
                 setSize(Number(e.target.value));
