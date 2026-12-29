@@ -35,14 +35,14 @@ export function EditDetails() {
 export function PayDues() {
   const [asked, setAsked] = useState(false);
   return (
-    <div>
-      <button type="button" onClick={() => setAsked(true)} className="btn btn-white w-full">
+    <>
+      <button type="button" onClick={() => setAsked(true)} className="btn btn-white">
         Pay dues
       </button>
-      <p role="status" className={asked ? "mt-3 text-base text-white md:max-w-64" : ""}>
+      <p role="status" className={asked ? "border-t border-[#4a5f96] pt-4 text-base md:col-span-full" : "sr-only"}>
         {asked && "This is a demo, so no payment is taken. In the full build, members would pay here by mobile money or card."}
       </p>
-    </div>
+    </>
   );
 }
 

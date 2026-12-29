@@ -13,7 +13,7 @@ const teamAlt =
 
 export const photos: Record<PhotoKey, Photo> = {
   team: { alt: teamAlt, widths: [640, 1080, 1600, 2048], width: 2048, height: 876 },
-  "team-phone": { alt: teamAlt, widths: [480, 800], width: 800, height: 876 },
+  "team-phone": { alt: teamAlt, widths: [480, 640, 800], width: 800, height: 876 },
   market: {
     alt: "Three PAL team members in blue shirts talking with a woman at a market vegetable stall",
     widths: [480, 800, 1200],

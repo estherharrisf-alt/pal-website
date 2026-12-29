@@ -4,14 +4,14 @@ import { contact, footerNav, site } from "@/content/site/general";
 export function Footer() {
   return (
     <footer className="wrap pb-9 pt-14 text-base sm:pt-16">
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[15rem_1fr_1fr_1.1fr] lg:gap-12">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-10 lg:grid-cols-[15rem_1fr_1fr_1.1fr] lg:gap-12">
         <img
           src="/img/logo.webp"
           alt={`${site.name}, ${site.tagline}`}
           width={480}
           height={332}
           loading="lazy"
-          className="h-auto w-56"
+          className="col-span-2 h-auto w-52 sm:col-span-1 sm:w-56"
         />
         <div>
           <h2 className="mb-2 text-lg font-bold">Contact</h2>
@@ -33,7 +33,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <h2 className="mb-2 text-lg font-bold">Support children’s health</h2>
           <p className="mb-4 text-ink2">Partner with PAL or give to a program.</p>
           <Link href="/contact#donate" className="btn btn-line btn-small">

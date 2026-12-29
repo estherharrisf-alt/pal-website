@@ -38,8 +38,8 @@ export function HeroPhoto() {
   const phone = "(max-width: 639px)";
   return (
     <picture className="contents">
-      <source media={phone} type="image/avif" srcSet={set("team-phone", "avif")} sizes="100vw" />
-      <source media={phone} type="image/webp" srcSet={set("team-phone", "webp")} sizes="100vw" />
+      <source media={phone} type="image/avif" srcSet={set("team-phone", "avif")} sizes="85vw" />
+      <source media={phone} type="image/webp" srcSet={set("team-phone", "webp")} sizes="85vw" />
       <source type="image/avif" srcSet={set("team", "avif")} sizes="100vw" />
       <img
         src="/img/team-1080.webp"

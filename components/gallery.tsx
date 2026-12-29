@@ -32,18 +32,18 @@ export function Gallery() {
       <p className="sr-only" role="status">
         {shown.length === 1 ? "1 photo" : `${shown.length} photos`}
       </p>
-      <ul className="grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-7 gap-y-9 min-[30rem]:grid-cols-2 md:grid-cols-3">
         {shown.map((p, i) => {
           const wide = p.photo === "team";
           const alone = shown.length === 1;
           return (
-            <li key={p.photo} className={alone ? "max-w-3xl sm:col-span-full" : wide ? "sm:col-span-full" : "sm:last:col-span-full lg:last:col-span-1"}>
+            <li key={p.photo} className={alone ? "max-w-3xl min-[30rem]:col-span-full" : wide ? "min-[30rem]:col-span-full" : ""}>
               <button type="button" onClick={() => open(i)} className="group block w-full text-left">
                 <span className="block overflow-hidden rounded-md">
                   <Photo
                     name={p.photo}
                     focus={p.focus}
-                    sizes={wide || alone ? "(min-width: 1200px) 1150px, 100vw" : "(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"}
+                    sizes={wide || alone ? "(min-width: 1200px) 1150px, 100vw" : "(min-width: 768px) 370px, (min-width: 480px) 50vw, 100vw"}
                     className={`${wide && !alone ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]"} w-full object-cover transition-transform duration-500 ease-calm group-hover:scale-[1.02]`}
                   />
                 </span>

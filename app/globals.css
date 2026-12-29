@@ -186,12 +186,13 @@
 
 /* The team stands on the page: the white wall fades up into it */
 .hero-stage { position: relative; overflow: hidden; }
+@media (width >= 40rem) { .hero-stage { --fade: 18%; } }
 .hero-stage::before {
   content: "";
   position: absolute;
   z-index: 1;
   inset: -1px 0 auto;
-  height: 32%;
+  height: var(--fade, 25%);
   background: linear-gradient(#fff 5%, rgb(255 255 255 / 0.74) 38%, rgb(255 255 255 / 0));
   pointer-events: none;
 }

@@ -65,7 +65,7 @@ export function EventBooking() {
         ) : (
           <p className="border-y border-line-soft py-5 text-ink2">Nothing booked yet. Choose an event below.</p>
         )}
-        <p role="status" className="mt-3 min-h-7 text-base font-semibold">{said}</p>
+        <p role="status" className={said ? "mt-3 text-base font-semibold" : ""}>{said}</p>
       </section>
       <section className="mt-8">
         <div className="mb-6">

@@ -59,7 +59,7 @@ export function Figures({ items }: { items: readonly { label: string; value: str
       {items.map((f, i) => (
         <div
           key={f.label}
-          className={`flex flex-col border-t border-line py-4 pr-3 md:py-5 ${i % 2 ? "border-l pl-4" : ""} md:border-l md:pl-5 md:first:border-l-0 md:first:pl-0 ${items.length % 2 ? "max-md:last:col-span-2" : ""}`}
+          className={`flex flex-col border-t border-line py-4 pr-3 md:py-5 ${i % 2 ? "border-l pl-4" : ""} md:border-l md:pl-5 md:first:border-l-0 md:first:pl-0 ${items.length % 2 ? "max-md:last:col-span-2 max-md:last:grid max-md:last:grid-cols-[1fr_auto] max-md:last:items-center max-md:last:pr-0 max-md:last:[&>dt]:self-end max-md:last:[&>dd:last-child]:mt-0 max-md:last:[&>dd:last-child]:self-start [&>dd:first-of-type]:max-md:last:row-span-2 [&>dd:first-of-type]:max-md:last:mt-0" : ""}`}
         >
           <dt className="text-base font-semibold text-ink2">{f.label}</dt>
           <dd className="mt-1 text-[1.75rem] font-extrabold leading-none tracking-tight tabular-nums xl:text-[2.125rem]">{f.value}</dd>
@@ -102,7 +102,7 @@ export function Details({ items }: { items: readonly (readonly [string, React.Re
 
 export function Panel({ items, action }: { items: readonly { label: string; value: string; big?: boolean }[]; action: React.ReactNode }) {
   return (
-    <div className="on-dark grid items-end gap-x-8 gap-y-5 rounded-lg bg-navy p-5 text-white sm:p-7 md:grid-cols-[1.3fr_1fr_1fr_auto]">
+    <div className="on-dark grid items-end gap-x-8 gap-y-5 rounded-lg bg-navy p-5 text-white sm:p-7 md:grid-cols-[1.1fr_auto_auto_auto] lg:grid-cols-[1.3fr_1fr_1fr_auto]">
       <dl className="contents">
         {items.map((i) => (
           <div key={i.label} className={i.big ? "" : "flex items-baseline justify-between gap-4 border-t border-[#4a5f96] pt-4 md:block md:border-0 md:pt-0"}>

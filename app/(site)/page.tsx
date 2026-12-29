@@ -40,8 +40,8 @@ export default function Home() {
 
       <section className="on-dark band bg-navy text-white">
         <div className="wrap">
-          <div className="grid items-center gap-x-16 gap-y-8 md:grid-cols-2" data-reveal>
-            <Photo name="market" sizes="(min-width: 768px) 560px, 100vw" className="aspect-[5/3] w-full rounded-md object-cover" />
+          <div className="grid items-center gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]" data-reveal>
+            <Photo name="market" sizes="(min-width: 1024px) 700px, 100vw" className="aspect-[5/3] w-full rounded-md object-cover" />
             <div>
               <h2 className="text-section">{outreach.title}</h2>
               <p className="mt-4 text-ondark">{outreach.text}</p>

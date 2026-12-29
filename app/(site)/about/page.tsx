@@ -9,7 +9,9 @@ export default function About() {
   return (
     <>
       <PageHead title={about.title} intro={about.intro} />
-      <Photo name="team" focus="50% 100%" sizes="100vw" className="aspect-[4/3] w-full object-cover sm:aspect-[2048/876] sm:max-h-[44rem]" />
+      <div className="hero-stage max-sm:[--fade:13%] sm:-mt-6">
+        <Photo name="team" focus="50% 100%" sizes="100vw" className="aspect-[4/3] w-full object-cover sm:aspect-[2048/876] sm:max-h-[44rem]" />
+      </div>
       <section className="band">
         <div className="wrap split" data-reveal>
           <h2 className="text-section">{about.visionTitle}</h2>

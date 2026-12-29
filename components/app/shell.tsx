@@ -71,7 +71,7 @@ export function AppShell({ area, children }: { area: keyof typeof areas; childre
       </nav>
 
       <div className="flex min-h-dvh min-w-0 flex-col">
-        <div className="sticky top-0 z-20 flex min-h-14 items-center gap-x-4 border-b border-line bg-white px-5 py-1.5 sm:px-8 lg:px-12">
+        <header className="sticky top-0 z-20 flex min-h-14 items-center gap-x-4 border-b border-line bg-white px-5 py-1.5 sm:px-8 lg:px-12">
           <Link href="/" aria-label="PAL website" className="flex min-h-11 items-center lg:hidden">
             <img src="/img/mark.webp" alt="" width={138} height={190} className="h-10 w-auto" />
           </Link>
@@ -81,7 +81,7 @@ export function AppShell({ area, children }: { area: keyof typeof areas; childre
           <Link href="/member-login" className="text-link ml-auto text-base lg:hidden">
             Switch view
           </Link>
-        </div>
+        </header>
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[82rem] flex-1 px-5 pb-14 pt-7 sm:px-8 sm:pt-10 lg:px-12">
           {children}
         </main>

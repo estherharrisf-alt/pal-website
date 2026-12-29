@@ -14,11 +14,11 @@ const parts = (d: IsoDate) => d.split("-").map(Number) as [number, number, numbe
 
 export const longDate = (d: IsoDate) => {
   const [y, m, day] = parts(d);
-  return `${MONTHS[m - 1]} ${day}, ${y}`;
+  return `${MONTHS[m - 1]}\u00a0${day},\u00a0${y}`;
 };
 export const shortDate = (d: IsoDate) => {
   const [y, m, day] = parts(d);
-  return `${MONTHS[m - 1]!.slice(0, 3)} ${day}, ${y}`;
+  return `${MONTHS[m - 1]!.slice(0, 3)}\u00a0${day},\u00a0${y}`;
 };
 export const monthOf = (d: IsoDate) => parts(d)[1] - 1;
 export const dayOf = (d: IsoDate) => parts(d)[2];

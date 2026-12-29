@@ -27,7 +27,7 @@ export function MembersTable({ status = "" }: { status?: string }) {
         rowKey={(m) => m.number}
         sortBy={["name", "asc"]}
         start={{ status }}
-        search={{ label: "Search name, number or county", text: (m) => `${m.name} ${m.number} ${m.county} ${m.profession}` }}
+        search={{ label: "Search members by name, number or county", hint: "Search members", text: (m) => `${m.name} ${m.number} ${m.county} ${m.profession}` }}
         filters={[
           { id: "status", label: "Status", value: (m) => m.status, options: MEMBER_STATUSES, chips: true },
           { id: "county", label: "County", value: (m) => m.county },

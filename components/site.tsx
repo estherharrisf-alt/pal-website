@@ -7,8 +7,10 @@ import { Icon } from "./icons";
 export function PageHead({ title, intro, children }: { title: string; intro: string; children?: React.ReactNode }) {
   return (
     <div className="wrap pb-10 pt-9 sm:pb-14 sm:pt-16">
-      <h1 className="enter max-w-[17ch] text-title">{title}</h1>
-      <p className="mt-5 max-w-[56ch] text-lg leading-normal text-ink2 sm:text-xl">{intro}</p>
+      <div className="grid items-end gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <h1 className="enter max-w-[18ch] text-title">{title}</h1>
+        <p className="max-w-[52ch] text-lg leading-normal text-ink2 sm:text-xl lg:pb-1">{intro}</p>
+      </div>
       {children}
     </div>
   );
@@ -47,15 +49,15 @@ export function TopicList() {
 
 export function Officers() {
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6 lg:grid-cols-5">
+    <ul className="grid sm:grid-cols-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-5">
       {officers.map((o, i) => (
         <li
           key={o.name}
-          className={`last:col-span-2 last:grid last:grid-cols-2 last:items-center last:gap-4 sm:col-span-2 sm:last:block lg:col-span-1 lg:last:col-span-1 ${i === 3 ? "sm:col-start-2 lg:col-start-auto" : ""}`}
+          className={`grid grid-cols-[4.5rem_1fr] items-center gap-4 border-t border-line py-3.5 last:border-b sm:col-span-2 sm:block sm:border-0 sm:py-0 sm:last:border-0 lg:col-span-1 ${i === 3 ? "sm:col-start-2 lg:col-start-auto" : ""}`}
         >
-          <div aria-hidden="true" className="mb-3.5 flex aspect-[4/5] flex-col items-center justify-center gap-1.5 rounded-md bg-[#e3eaf7] text-[0.95rem] text-ink2">
-            <span className="text-[2.75rem] font-extrabold leading-none tracking-tighter text-[#8da0cc]">{o.initials}</span>
-            Portrait to come
+          <div aria-hidden="true" className="flex aspect-square flex-col sm:mb-3.5 sm:aspect-[4/5] items-center justify-center gap-1.5 rounded-md bg-[#e3eaf7] text-[0.95rem] text-ink2">
+            <span className="text-[1.625rem] font-extrabold leading-none tracking-tighter text-[#5a70a8] sm:text-[2.75rem]">{o.initials}</span>
+            <span className="max-sm:hidden">Portrait to come</span>
           </div>
           <div>
             <h3 className="text-lg font-bold leading-tight tracking-normal">{o.name}</h3>

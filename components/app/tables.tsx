@@ -21,7 +21,7 @@ export function LedgerTable() {
       rows={ledger}
       rowKey={(e) => e.id}
       sortBy={["date", "desc"]}
-      search={{ label: "Search names or categories", text: (e) => `${e.detail} ${e.category}` }}
+      search={{ label: "Search names or categories", hint: "Search money", text: (e) => `${e.detail} ${e.category}` }}
       filters={[
         { id: "flow", label: "Money in or out", value: (e) => (e.flow === "Income" ? "Money in" : "Money out"), options: ["Money in", "Money out"], chips: true },
         { id: "category", label: "Category", value: (e) => e.category },
@@ -63,8 +63,8 @@ export function MonthsTable() {
         { id: "dues", label: "Dues", kind: "number", wide: true, end: true, sort: (m) => m.dues, cell: (m) => usd(m.dues) },
         { id: "donations", label: "Donations", kind: "number", wide: true, end: true, sort: (m) => m.donations, cell: (m) => usd(m.donations) },
         { id: "fees", label: "Event fees", kind: "number", wide: true, end: true, sort: (m) => m.fees, cell: (m) => usd(m.fees) },
-        { id: "income", label: "Income", kind: "number", end: true, sort: (m) => m.income, cell: (m) => <><span className="text-ink2 md:hidden">In </span>{usd(m.income)}</> },
-        { id: "expenses", label: "Expenses", kind: "number", end: true, sort: (m) => m.expenses, cell: (m) => <><span className="text-ink2 md:hidden">Out </span>{usd(m.expenses)}</> },
+        { id: "income", label: "Income", kind: "number", end: true, sort: (m) => m.income, cell: (m) => <><span className="text-ink2 @min-[50rem]:hidden">In </span>{usd(m.income)}</> },
+        { id: "expenses", label: "Expenses", kind: "number", end: true, sort: (m) => m.expenses, cell: (m) => <><span className="text-ink2 @min-[50rem]:hidden">Out </span>{usd(m.expenses)}</> },
       ]}
       totals={() => (
         <p className="flex flex-wrap justify-between gap-x-6 tabular-nums">
@@ -84,7 +84,7 @@ export function RegistrationsTable() {
       rows={registrations}
       rowKey={(r) => r.id}
       sortBy={["date", "desc"]}
-      search={{ label: "Search names or professions", text: (r) => `${r.person} ${r.profession}` }}
+      search={{ label: "Search names or professions", hint: "Search names", text: (r) => `${r.person} ${r.profession}` }}
       filters={[
         { id: "payment", label: "Payment", value: (r) => r.payment, options: ["Paid", "Not paid", "Free"], chips: true },
         { id: "event", label: "Event", value: (r) => r.event },
@@ -124,7 +124,7 @@ export function PaymentsTable({ compact = false }: { compact?: boolean }) {
       {compact ? (
         <ul className="border-t border-line-soft">
           {myPayments.slice(0, 4).map((p) => (
-            <li key={p.id} className="flex items-center gap-4 border-b border-line-soft py-2">
+            <li key={p.id} className="flex min-h-[4.25rem] items-center gap-4 border-b border-line-soft py-2">
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold leading-snug">{p.title}</span>
                 <span className="text-base text-ink2">{shortDate(p.date)}</span>
@@ -143,7 +143,7 @@ export function PaymentsTable({ compact = false }: { compact?: boolean }) {
           sortBy={["date", "desc"]}
           pageSize={5}
           filters={[
-            { id: "kind", label: "Payment type", value: (p) => p.kind, options: ["Dues", "Event fee"], chips: true },
+            { id: "kind", label: "Payment type", value: (p) => p.kind, options: ["Dues", "Event fee"] },
             { id: "year", label: "Year", value: (p) => String(yearOf(p.date)) },
           ]}
           under={(p) => shortDate(p.date)}

@@ -10,7 +10,7 @@ export const champions = {
   title: "Immunization Champions Project",
   paragraphs: [
     "A three-year project with the International Pediatric Association, supported by the Ministry of Health. It will use trained community health workers to educate families and address vaccine hesitancy.",
-    "A two-day workshop at Sinkor Palace Hotel, Monrovia, was reported on March 25, 2026.",
+    "A two-day workshop at Sinkor Palace Hotel, Monrovia, was reported on March\u00a025,\u00a02026.",
   ],
   source: {
     href: "https://knewsonline.com/pediatric-experts-launch-major-immunization-awareness-drive-in-monrovia",

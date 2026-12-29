@@ -33,7 +33,7 @@ type Props<T> = {
   /** The line under the first column on phones */
   under?: (row: T) => React.ReactNode;
   filters?: readonly Filter<T>[];
-  search?: { label: string; text: (row: T) => string };
+  search?: { label: string; hint?: string; text: (row: T) => string };
   sortBy: readonly [column: string, direction: Direction];
   start?: Record<string, string>;
   pageSize?: number;
@@ -105,12 +105,12 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
   const narrowed = Boolean(query.trim()) || Object.values(chosen).some(Boolean);
 
   return (
-    <div ref={top}>
-      <div className="mb-4 space-y-3.5">
+    <div ref={top} className="@container">
+      <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-3">
         {
-          <div className={`flex flex-wrap items-end gap-3 ${search || selects.length ? "" : "md:hidden"}`}>
+          <div className={search ? "flex w-full flex-wrap items-end gap-2.5" : "contents"}>
             {search && (
-              <div className="relative min-w-56 flex-1 md:max-w-sm">
+              <div className="relative min-w-0 flex-1 @min-[50rem]:max-w-sm">
                 <label htmlFor={`${id}q`} className="sr-only">
                   {search.label}
                 </label>
@@ -120,7 +120,7 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
                   type="search"
                   enterKeyHint="search"
                   autoComplete="off"
-                  placeholder={search.label}
+                  placeholder={search.hint ?? search.label}
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -134,16 +134,17 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
               type="button"
               aria-expanded={panel}
               aria-controls={`${id}panel`}
+              aria-label={`${selects.length ? "Filter and sort" : "Sort"}${picked ? `, ${picked} chosen` : ""}`}
               onClick={() => setPanel(!panel)}
-              className="field flex w-auto items-center gap-2 font-semibold md:hidden"
+              className="field flex w-auto flex-none items-center gap-2 px-3.5 font-semibold @min-[50rem]:hidden"
             >
               <Icon name="filter" />
-              {selects.length ? "Filter and sort" : "Sort"}
+              {selects.length ? "Filter" : "Sort"}
               {picked > 0 && <span className="rounded bg-navy px-2 text-white">{picked}</span>}
             </button>
-            <div id={`${id}panel`} className={`${panel ? "grid" : "hidden"} w-full grid-cols-1 gap-3 rounded-lg bg-pale p-4 min-[24rem]:grid-cols-2 md:contents`}>
+            <div id={`${id}panel`} className={`${panel ? "grid" : "hidden"} order-last w-full grid-cols-1 gap-3 rounded-lg bg-pale p-4 min-[24rem]:grid-cols-2 @min-[50rem]:contents`}>
               {selects.map((f) => (
-                <div key={f.id} className="min-w-0 md:w-44">
+                <div key={f.id} className="min-w-0 @min-[50rem]:w-44">
                   <label htmlFor={`${id}${f.id}`} className="mb-1 block text-[0.95rem] font-semibold text-ink2">
                     {f.label}
                   </label>
@@ -155,7 +156,7 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
                   </select>
                 </div>
               ))}
-              <div className="col-span-full min-w-0 md:hidden">
+              <div className="col-span-full min-w-0 @min-[50rem]:hidden">
                 <label htmlFor={`${id}sort`} className="mb-1 block text-[0.95rem] font-semibold text-ink2">
                   Sort by
                 </label>
@@ -182,7 +183,7 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
           </div>
         }
         {chips.map((f) => (
-          <div key={f.id} role="group" aria-label={f.label} className="flex flex-wrap gap-2">
+          <div key={f.id} role="group" aria-label={f.label} className={`flex flex-wrap gap-2 ${search ? "" : "-order-1"}`}>
             {["", ...choices(f)].map((o) => (
               <button key={o} type="button" className="chip" aria-pressed={(chosen[f.id] ?? "") === o} onClick={() => choose(f.id, o)}>
                 {o || "All"}{" "}
@@ -211,23 +212,23 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
       {found.length === 0 ? (
         <p className="border-y border-line py-10 text-center text-ink2">Try another word, or clear the filters to see everything.</p>
       ) : (
-        <table className="w-full border-b border-line text-left max-md:border-t">
+        <table className="w-full border-b border-line text-left @max-[50rem]:border-t">
           <caption className="sr-only">{caption}</caption>
-          <thead className="max-md:sr-only">
+          <thead className="@max-[50rem]:sr-only">
             <tr className="border-b-2 border-navy">
               {columns.map((c) => {
                 const on = sort[0] === c.id;
                 return (
-                  <th key={c.id} scope="col" aria-sort={on ? (sort[1] === "asc" ? "ascending" : "descending") : undefined} className="pr-4 align-bottom last:pr-0">
+                  <th key={c.id} scope="col" aria-sort={on ? (sort[1] === "asc" ? "ascending" : "descending") : undefined} className="pr-5 align-bottom last:pr-0">
                     {/* Phones sort from the menu above, so the header there is only read out */}
-                    <span className="md:hidden">{c.label}</span>
+                    <span className="@min-[50rem]:hidden">{c.label}</span>
                     <button
                       type="button"
                       onClick={() => {
                         setSort([c.id, on ? (sort[1] === "asc" ? "desc" : "asc") : c.kind === "text" || !c.kind ? "asc" : "desc"]);
                         setPage(1);
                       }}
-                      className={`hidden min-h-11 w-full items-center gap-1 whitespace-nowrap md:flex text-base font-bold ${c.end ? "justify-end" : ""}`}
+                      className={`hidden min-h-11 w-full items-center gap-1 whitespace-nowrap @min-[50rem]:flex text-base font-bold ${c.end ? "justify-end" : ""}`}
                     >
                       {c.label}
                       <Icon name={on ? (sort[1] === "asc" ? "up" : "down") : "sort"} size={18} className={on ? "text-red" : "text-[#7a89ae]"} />
@@ -243,10 +244,10 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
                 {columns.map((c, i) => (
                   <td
                     key={c.id}
-                    className={`py-3 pr-4 align-middle leading-snug last:pr-0 md:py-2.5 ${c.end ? "text-right tabular-nums" : ""} ${c.wide ? "max-md:hidden" : ""} ${i === 0 ? "font-semibold" : "text-base"}`}
+                    className={`pr-5 align-middle leading-snug last:pr-0 @max-[50rem]:py-2.5 @max-[50rem]:last:text-right @min-[50rem]:py-2.5 ${c.end ? "text-right tabular-nums" : ""} ${c.wide ? "@max-[50rem]:hidden" : ""} ${i === 0 ? "font-semibold" : "text-base"}`}
                   >
                     {c.cell(r)}
-                    {i === 0 && under && <span className="block text-base font-normal text-ink2 md:hidden">{under(r)}</span>}
+                    {i === 0 && under && <span className="block text-base font-normal leading-snug text-ink2 @min-[50rem]:hidden">{under(r)}</span>}
                   </td>
                 ))}
               </tr>
@@ -316,7 +317,8 @@ export function RowButton({ onClick, children, label }: { onClick: () => void; c
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="inline-flex min-h-11 items-center text-left font-bold leading-snug underline decoration-line decoration-2 underline-offset-4 hover:decoration-red"
+      data-tap="extended"
+      className="relative inline-block py-1 text-left font-bold leading-snug underline decoration-line decoration-2 underline-offset-4 before:absolute before:-inset-x-2 before:-inset-y-2 hover:decoration-red"
     >
       {children}
     </button>

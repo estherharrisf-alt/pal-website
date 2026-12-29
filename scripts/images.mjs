@@ -8,20 +8,20 @@ if (!src) throw new Error("Give the assets folder as the first argument");
 await mkdir("public/img", { recursive: true });
 
 const jobs = [];
-const photo = (file, name, widths, crop) => {
+const photo = (file, name, widths, crop, quality = 50) => {
   for (const w of widths) {
     const base = () => {
       const i = sharp(`${src}/photos/${file}`).rotate();
       return (crop ? i.extract(crop) : i).resize({ width: w, withoutEnlargement: true });
     };
-    jobs.push(base().avif({ quality: 50, effort: 6 }).toFile(`public/img/${name}-${w}.avif`));
+    jobs.push(base().avif({ quality, effort: 6 }).toFile(`public/img/${name}-${w}.avif`));
     jobs.push(base().webp({ quality: 72, effort: 6 }).toFile(`public/img/${name}-${w}.webp`));
   }
 };
 
 photo("team.jpg", "team", [640, 1080, 1600, 2048]);
 // Phones get their own crop: three people at a good size and no wasted data.
-photo("team.jpg", "team-phone", [480, 800], { left: 624, top: 0, width: 800, height: 876 });
+photo("team.jpg", "team-phone", [480, 640, 800], { left: 624, top: 0, width: 800, height: 876 }, 42);
 photo("market-outreach.jpg", "market", [480, 800, 1200]);
 photo("world-diabetes-day-2026.jpg", "diabetes-day", [480, 800, 1030]);
 photo("hemophilia-awareness.jpg", "hemophilia", [480, 735]);

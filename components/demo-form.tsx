@@ -67,7 +67,7 @@ export function DemoForm({ fields, button, doneTitle, doneText }: Props) {
       }}
     >
       {tries > 0 && failed.length > 0 && (
-        <div ref={summary} tabIndex={-1} role="alert" className="rounded-md border-2 border-bad px-5 py-4 sm:col-span-2">
+        <div ref={summary} tabIndex={-1} role="alert" className="scroll-mt-24 rounded-md border-2 border-bad px-5 py-4 sm:col-span-2">
           <p className="font-bold">Check {failed.length === 1 ? "this field" : `these ${failed.length} fields`} and try again</p>
           <ul>
             {failed.map((f) => (
@@ -111,7 +111,10 @@ export function DemoForm({ fields, button, doneTitle, doneText }: Props) {
         );
       })}
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-red w-full sm:w-auto">{button}</button>
+        {/* Keeps focus in the field during the press. Otherwise a new error message moves the button and the tap is lost. */}
+        <button type="submit" onMouseDown={(e) => e.preventDefault()} className="btn btn-red w-full sm:w-auto">
+          {button}
+        </button>
       </div>
     </form>
   );
