@@ -138,7 +138,7 @@ export function DataTable<T>({ caption, noun, rows, rowKey, columns, under, filt
               onClick={() => setPanel(!panel)}
               className="field flex w-auto flex-none items-center gap-2 px-3.5 font-semibold @min-[50rem]:hidden"
             >
-              <Icon name="filter" />
+              <Icon name="filter" className="max-[22.4rem]:hidden" />
               {selects.length ? "Filter" : "Sort"}
               {picked > 0 && <span className="rounded bg-navy px-2 text-white">{picked}</span>}
             </button>

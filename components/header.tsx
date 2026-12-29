@@ -25,10 +25,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-white">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-4 py-2 nav:flex-nowrap nav:py-3.5">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-2 py-2 min-[22.5rem]:gap-x-4 nav:flex-nowrap nav:py-3.5">
         <Link
           href="/"
-          className="flex min-h-14 items-center gap-2.5 text-[0.95rem] font-bold leading-[1.12] no-underline min-[22.5rem]:text-base sm:text-lg"
+          className="flex min-h-14 items-center gap-2 text-[0.8125rem] font-bold min-[22.5rem]:gap-2.5 leading-[1.12] no-underline min-[22.5rem]:text-base sm:text-lg"
         >
           <img src="/img/mark.webp" alt="" width={138} height={190} className="h-[3.25rem] w-auto nav:h-[3.75rem]" />
           <span>
@@ -43,7 +43,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="main-nav"
           onClick={() => setOpenOn(open ? null : path)}
-          className="btn btn-line btn-small min-w-20 px-3 nav:hidden"
+          className="btn btn-line btn-small min-w-[4.75rem] px-3 nav:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>

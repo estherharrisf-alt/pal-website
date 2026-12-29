@@ -4,10 +4,11 @@ import { joinBand, pillars } from "@/content/site/home";
 import { officers } from "@/content/site/leadership";
 import { Icon } from "./icons";
 
-export function PageHead({ title, intro, children }: { title: string; intro: string; children?: React.ReactNode }) {
+/** Long titles sit beside their introduction on large screens. Use "stack" for short ones. */
+export function PageHead({ title, intro, stack, children }: { title: string; intro: string; stack?: boolean; children?: React.ReactNode }) {
   return (
     <div className="wrap pb-10 pt-9 sm:pb-14 sm:pt-16">
-      <div className="grid items-end gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className={`grid items-end gap-x-12 gap-y-5 ${stack ? "" : "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"}`}>
         <h1 className="enter max-w-[18ch] text-title">{title}</h1>
         <p className="max-w-[52ch] text-lg leading-normal text-ink2 sm:text-xl lg:pb-1">{intro}</p>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { shortDate, usd } from "@/content/sample/format";
 import { members, MEMBER_STATUSES, type Member } from "@/content/sample/members";
 import { SampleTag } from "../site";
@@ -16,7 +16,7 @@ const nextStep: Record<Member["status"], string> = {
   Pending: "In the full build, an administrator would approve or decline this application here.",
 };
 
-export function MembersTable({ status = "" }: { status?: string }) {
+function MembersTable({ status = "" }: { status?: string }) {
   const [open, setOpen] = useState<Member | null>(null);
   return (
     <>
@@ -74,9 +74,23 @@ export function MembersTable({ status = "" }: { status?: string }) {
   );
 }
 
-/** Lets a link such as /dashboard/members?status=Overdue open the list already filtered */
-export function MembersFromLink() {
+/** Reads the filter from the address. Kept apart so the list itself is never replaced while the page loads. */
+function StatusInLink({ onRead }: { onRead: (status: string) => void }) {
   const asked = useSearchParams().get("status") ?? "";
   const status = (MEMBER_STATUSES as readonly string[]).includes(asked) ? asked : "";
-  return <MembersTable key={status} status={status} />;
+  useEffect(() => onRead(status), [onRead, status]);
+  return null;
+}
+
+/** Lets a link such as /dashboard/members?status=Overdue open the list already filtered */
+export function MembersFromLink() {
+  const [status, setStatus] = useState("");
+  return (
+    <>
+      <Suspense>
+        <StatusInLink onRead={setStatus} />
+      </Suspense>
+      <MembersTable key={status} status={status} />
+    </>
+  );
 }

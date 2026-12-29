@@ -21,7 +21,7 @@ const details = [
 export default function Contact() {
   return (
     <>
-      <PageHead title="Talk to PAL" intro="For questions, partnerships and support for children’s health in Liberia." />
+      <PageHead title="Talk to PAL" intro="For questions, partnerships and support for children’s health in Liberia." stack />
       <div className="wrap split pb-14 sm:pb-24">
         <section>
           <h2 className="mb-4 text-[1.5rem] font-bold">Contact details</h2>

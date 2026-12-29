@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Leadership" };
 export default function Leadership() {
   return (
     <>
-      <PageHead title="The people leading PAL" intro="Five officers and three board members guide the association’s work." />
+      <PageHead title="The people leading PAL" intro="Five officers and three board members guide the association’s work." stack />
       <section className="wrap">
         <h2 className="mb-6 text-section sm:mb-8">Officers</h2>
         <Officers />
