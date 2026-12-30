@@ -1,19 +1,50 @@
 import Link from "next/link";
 import { draftNote, healthTopics } from "@/content/site/health";
 import { joinBand, pillars } from "@/content/site/home";
-import { officers } from "@/content/site/leadership";
+import type { Officer } from "@/content/site/leadership";
+import type { PhotoKey } from "@/content/site/photos";
+import { champions } from "@/content/site/work";
 import { Icon } from "./icons";
+import { Photo, Portrait } from "./photo";
 
-/** Long titles sit beside their introduction on large screens. Use "stack" for short ones. */
-export function PageHead({ title, intro, stack, children }: { title: string; intro: string; stack?: boolean; children?: React.ReactNode }) {
+/**
+ * Navy page opening with a curved lower edge. Add a photo, or let the title and introduction sit side by side.
+ * "next" is the color of the section that follows.
+ */
+export function PageHead({
+  title,
+  intro,
+  photo,
+  focus,
+  next = "white",
+  children,
+}: {
+  title: string;
+  intro: string;
+  photo?: PhotoKey;
+  focus?: string;
+  next?: "white" | "pale";
+  children?: React.ReactNode;
+}) {
   return (
-    <div className="wrap pb-10 pt-9 sm:pb-14 sm:pt-16">
-      <div className={`grid items-end gap-x-12 gap-y-5 ${stack ? "" : "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"}`}>
-        <h1 className="enter max-w-[18ch] text-title">{title}</h1>
-        <p className="max-w-[52ch] text-lg leading-normal text-ink2 sm:text-xl lg:pb-1">{intro}</p>
+    <section className={`on-dark arc-foot bg-navy pb-16 pt-9 text-white sm:pb-20 sm:pt-14 lg:pb-28 lg:pt-16 ${next === "pale" ? "[--next:var(--color-pale)]" : ""}`}>
+      <div className={`wrap grid gap-x-16 gap-y-7 ${photo ? "items-center lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" : ""}`}>
+        <div>
+          <h1 className={`enter text-title ${photo ? "" : "max-w-[20ch]"}`}>{title}</h1>
+          <p className="mt-4 max-w-[46ch] text-lg leading-normal text-ondark sm:text-xl">{intro}</p>
+          {children}
+        </div>
+        {photo && (
+          <Photo
+            name={photo}
+            focus={focus}
+            eager
+            sizes="(min-width: 1024px) 620px, 100vw"
+            className="aspect-video w-full rounded-card rounded-tl-[6rem] object-cover sm:rounded-tl-[8rem]"
+          />
+        )}
       </div>
-      {children}
-    </div>
+    </section>
   );
 }
 
@@ -30,17 +61,22 @@ export function Pillars() {
   );
 }
 
-export function TopicList() {
+export function TopicList({ level: H = "h3" }: { level?: "h2" | "h3" }) {
   return (
-    <ul className="rows [--rule:#becbe5]">
+    <ul className="grid gap-3.5 sm:grid-cols-2">
       {healthTopics.map((t) => (
-        <li key={t.slug} className="!py-0">
-          <Link href={`/health/${t.slug}`} className="group flex items-center justify-between gap-5 py-5 no-underline sm:py-6">
+        <li key={t.slug}>
+          <Link
+            href={`/health/${t.slug}`}
+            className="group flex h-full items-center justify-between gap-4 rounded-card bg-pale px-6 py-5 no-underline transition-colors hover:bg-[#dde7f8] sm:min-h-40"
+          >
             <span>
-              <strong className="block text-[1.375rem] leading-snug tracking-tight sm:text-2xl">{t.title}</strong>
-              <span className="text-ink2">{t.teaser}</span>
+              <H className="text-[1.375rem] font-extrabold leading-snug tracking-tight">{t.title}</H>
+              <span className="mt-1 block leading-snug text-ink2">{t.teaser}</span>
             </span>
-            <Icon name="arrow" size={24} className="text-red transition-transform duration-250 ease-calm group-hover:translate-x-1.5" />
+            <span className="grid size-11 flex-none place-items-center rounded-full bg-white text-red">
+              <Icon name="arrow" className="transition-transform duration-250 ease-calm group-hover:translate-x-0.5" />
+            </span>
           </Link>
         </li>
       ))}
@@ -48,52 +84,80 @@ export function TopicList() {
   );
 }
 
-export function Officers() {
+export function People({ people, columns = 4 }: { people: readonly Officer[]; columns?: 4 | 5 }) {
   return (
-    <ul className="grid sm:grid-cols-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-5">
-      {officers.map((o, i) => (
+    <ul className={`grid grid-cols-2 gap-4 sm:gap-5 ${columns === 5 ? "sm:grid-cols-3 lg:grid-cols-5 lg:gap-4" : "md:grid-cols-4 md:max-lg:gap-3"}`}>
+      {people.map((p) => (
+        <li key={p.name} className={`person ${p.portrait ? "" : "person-plain"}`}>
+          {p.portrait ? (
+            <Portrait file={p.portrait} name={p.name} />
+          ) : (
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 grid h-[66%] place-items-center text-[clamp(3rem,2rem+3vw,4.5rem)] font-extrabold tracking-tighter text-[#5a70a8]">
+              {p.initials}
+            </span>
+          )}
+          <div className="person-name">
+            <h3 className="text-[1.05rem] font-bold leading-tight tracking-normal lg:text-xl">{p.name}</h3>
+            <p className="mt-0.5 text-base">{p.position}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Four facts whose inner corners curve toward each other */
+export function ChampionFacts() {
+  const corner = ["rounded-br-[4.5rem]", "rounded-bl-[4.5rem]", "rounded-tr-[4.5rem]", "rounded-tl-[4.5rem]"];
+  return (
+    <ul className="grid grid-cols-2 gap-2.5">
+      {champions.facts.map((f, i) => (
         <li
-          key={o.name}
-          className={`grid grid-cols-[4.5rem_1fr] items-center gap-4 border-t border-line py-3.5 last:border-b sm:col-span-2 sm:block sm:border-0 sm:py-0 sm:last:border-0 lg:col-span-1 ${i === 3 ? "sm:col-start-2 lg:col-start-auto" : ""}`}
+          key={f.title}
+          className={`flex min-h-40 flex-col justify-center rounded-card p-5 leading-snug sm:p-7 lg:min-h-52 ${corner[i]} ${i === 1 || i === 2 ? "bg-red text-white" : "bg-white text-ink2"}`}
         >
-          <div aria-hidden="true" className="flex aspect-square flex-col sm:mb-3.5 sm:aspect-[4/5] items-center justify-center gap-1.5 rounded-md bg-[#e3eaf7] text-[0.95rem] text-ink2">
-            <span className="text-[1.625rem] font-extrabold leading-none tracking-tighter text-[#5a70a8] sm:text-[2.75rem]">{o.initials}</span>
-            <span className="max-sm:hidden">Portrait to come</span>
-          </div>
-          <div>
-            <h3 className="text-lg font-bold leading-tight tracking-normal">{o.name}</h3>
-            <p className="mt-0.5 text-base text-ink2">{o.position}</p>
-          </div>
+          <strong className={`mb-1.5 text-[clamp(1.55rem,1.2rem+1.4vw,2.35rem)] leading-none tracking-tight ${i === 1 || i === 2 ? "" : "text-navy"}`}>
+            {f.title}
+          </strong>
+          {f.text}
         </li>
       ))}
     </ul>
   );
 }
 
-export function JoinBand() {
+/** Red card that overlaps the footer. The footer makes room for it. */
+export function FootCard({ id, title, children, photo, focus }: { id?: string; title: string; children: React.ReactNode; photo?: PhotoKey; focus?: string }) {
   return (
-    <section className="on-dark band bg-red text-white">
-      <div className="wrap grid gap-12 md:grid-cols-2 md:gap-16" data-reveal>
-        <div>
-          <h2 className="text-[clamp(2.375rem,1.7rem+3vw,3.875rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">{joinBand.title}</h2>
-          <p className="mb-6 mt-5 max-w-[34ch] text-lg leading-normal sm:text-xl">{joinBand.text}</p>
-          <Link href={joinBand.action.href} className="btn btn-white">
-            {joinBand.action.label}
-          </Link>
-        </div>
-        <div>
-          <h3 className="text-[1.375rem] font-bold">{joinBand.accountTitle}</h3>
-          <ul className="mt-4">
-            {joinBand.account.map((a) => (
-              <li key={a.title} className="border-t border-[#e58f8f] py-4">
-                <strong className="block text-xl leading-snug">{a.title}</strong>
-                {a.text}
-              </li>
-            ))}
-          </ul>
+    <section id={id} className="on-dark foot-card relative z-10 -mb-24">
+      <div className="wrap" data-reveal>
+        <div className={`grid overflow-hidden rounded-[1.75rem] bg-red text-white lg:rounded-tl-[12rem] ${photo ? "lg:grid-cols-[1.15fr_1fr]" : "lg:pl-24"}`}>
+          {photo && (
+            <Photo
+              name={photo}
+              focus={focus}
+              sizes="(min-width: 1024px) 860px, 130vw"
+              className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto lg:min-h-96"
+            />
+          )}
+          <div className={`self-center px-6 py-8 sm:p-11 lg:p-14 ${photo ? "" : "split"}`}>
+            <h2 className="text-section">{title}</h2>
+            <div>{children}</div>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+export function JoinCard() {
+  return (
+    <FootCard title={joinBand.title} photo="team" focus="4% 50%">
+      <p className="mb-6 mt-3.5 max-w-[38ch]">{joinBand.text}</p>
+      <Link href={joinBand.action.href} className="btn btn-white">
+        {joinBand.action.label}
+      </Link>
+    </FootCard>
   );
 }
 
@@ -111,7 +175,7 @@ export function DraftNote({ className }: { className?: string }) {
 
 export function SampleTag({ children = "Sample data" }: { children?: React.ReactNode }) {
   return (
-    <span className="inline-flex min-h-8 items-center whitespace-nowrap rounded-md bg-[#fbe9e9] px-3 text-[0.95rem] font-bold text-[#8f1414]">
+    <span className="inline-flex min-h-8 items-center whitespace-nowrap rounded-full bg-[#fbe9e9] px-3.5 text-[0.95rem] font-bold text-[#8f1414]">
       {children}
     </span>
   );

@@ -25,8 +25,8 @@ export default async function Topic({ params }: Props) {
   if (!topic) notFound();
   return (
     <>
-      <PageHead title={topic.title} intro={topic.lead} stack />
-      <div className="wrap grid gap-x-20 gap-y-12 pb-10 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <PageHead title={topic.title} intro={topic.lead} />
+      <div className="wrap grid gap-x-20 gap-y-12 pb-16 pt-6 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="max-w-[44rem]">
           <DraftNote />
           {topic.sections.map((s) => (

@@ -52,7 +52,7 @@ export function Header() {
           aria-label="Main"
           className={`${open ? "block" : "hidden"} max-h-[calc(100dvh-4.5rem)] basis-full overflow-y-auto overscroll-contain pb-6 pt-2 nav:block nav:max-h-none nav:basis-auto nav:overflow-visible nav:p-0`}
         >
-          <ul className="nav:flex nav:items-center nav:gap-[1.15rem]">
+          <ul className="nav:flex nav:items-center nav:gap-[1.15rem] min-[85rem]:gap-6">
             {mainNav.map(({ href, label }) => {
               const here = path === href || path.startsWith(`${href}/`);
               return (
@@ -69,7 +69,7 @@ export function Header() {
               );
             })}
             <li className="pt-5 nav:p-0">
-              <Link href="/member-login" className="btn btn-navy w-full nav:min-h-11 nav:px-5 nav:text-base">
+              <Link href="/member-login" className="btn btn-red w-full nav:min-h-11 nav:px-5 nav:text-base">
                 Member login
               </Link>
             </li>

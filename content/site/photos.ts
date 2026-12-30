@@ -1,4 +1,4 @@
-export type PhotoKey = "team" | "team-phone" | "market" | "diabetes-day" | "hemophilia";
+export type PhotoKey = "team" | "team-close" | "together" | "group-seven" | "group-six" | "market" | "diabetes-day" | "hemophilia";
 
 export type Photo = {
   alt: string;
@@ -13,7 +13,25 @@ const teamAlt =
 
 export const photos: Record<PhotoKey, Photo> = {
   team: { alt: teamAlt, widths: [640, 1080, 1600, 2048], width: 2048, height: 876 },
-  "team-phone": { alt: teamAlt, widths: [480, 640, 800], width: 800, height: 876 },
+  "team-close": { alt: "PAL team members in blue shirts reading PAL, The Children’s Voice, with their fists raised", widths: [480, 640, 860, 1220], width: 1220, height: 876 },
+  together: {
+    alt: "A large group in matching red, white and blue dress gathered in front of a PAL banner",
+    widths: [480, 800, 1024],
+    width: 1024,
+    height: 588,
+  },
+  "group-seven": {
+    alt: "Seven people in matching red, white and blue dress standing in front of a PAL banner",
+    widths: [480, 640, 768],
+    width: 768,
+    height: 610,
+  },
+  "group-six": {
+    alt: "Six people in matching red, white and blue dress standing in front of a PAL banner",
+    widths: [480, 640, 768],
+    width: 768,
+    height: 610,
+  },
   market: {
     alt: "Three PAL team members in blue shirts talking with a woman at a market vegetable stall",
     widths: [480, 800, 1200],
@@ -35,7 +53,7 @@ export const photos: Record<PhotoKey, Photo> = {
 };
 
 export type GalleryItem = {
-  photo: Exclude<PhotoKey, "team-phone">;
+  photo: Exclude<PhotoKey, "team-close">;
   title: string;
   caption: string;
   activity: string;
@@ -51,6 +69,27 @@ export const gallery: readonly GalleryItem[] = [
     caption: "Team members taking part in outreach and public engagement.",
     activity: "Team",
     focus: "50% 78%",
+  },
+  {
+    photo: "together",
+    title: "Together for children",
+    caption: "The PAL community in matching dress in front of the PAL banner.",
+    activity: "Team",
+    focus: "50% 50%",
+  },
+  {
+    photo: "group-seven",
+    title: "Side by side",
+    caption: "Seven of the group with the PAL banner.",
+    activity: "Team",
+    focus: "50% 30%",
+  },
+  {
+    photo: "group-six",
+    title: "Dressed as one",
+    caption: "Six of the group in PAL’s red, white and blue.",
+    activity: "Team",
+    focus: "50% 30%",
   },
   {
     photo: "market",

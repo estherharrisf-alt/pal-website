@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Gallery" };
 export default function GalleryPage() {
   return (
     <>
-      <PageHead title="PAL in pictures" intro="Choose an activity, or open a photo to see it full screen." stack />
-      <div className="wrap pb-14 sm:pb-24">
+      <PageHead title="PAL in pictures" intro="Choose an activity, or open a photo to see it full screen." />
+      <div className="wrap pb-16 pt-6 sm:pb-24">
         <Gallery />
       </div>
     </>

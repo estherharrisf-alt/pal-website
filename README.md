@@ -23,7 +23,7 @@ npm run build
 | --- | --- |
 | Words, contact details, leadership, health pages | `content/site/` |
 | Invented members, money, events, projects, library | `content/sample/` |
-| Photos | Put originals in a folder with `photos/` and `logo/`, then run `node scripts/images.mjs <folder>` |
+| Photos | Put originals in a folder with `photos/`, `portraits/` and `logo/`, then run `node scripts/images.mjs <folder>` |
 
 Text in square brackets, such as `[PAL phone number]`, is waiting for PAL.
 

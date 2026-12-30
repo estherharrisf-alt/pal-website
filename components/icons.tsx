@@ -11,6 +11,8 @@ const paths = {
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.5 4.5",
   up: "M6 14l6-6 6 6",
   down: "M6 10l6 6 6-6",
+  pause: "M8 5v14M16 5v14",
+  play: "M8 5l11 7-11 7z",
   sort: "M8 10l4-4 4 4M8 14l4 4 4-4",
 } as const;
 

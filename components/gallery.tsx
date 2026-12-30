@@ -34,16 +34,16 @@ export function Gallery() {
       </p>
       <ul className="grid gap-x-7 gap-y-9 min-[30rem]:grid-cols-2 md:grid-cols-3">
         {shown.map((p, i) => {
-          const wide = p.photo === "team";
+          const wide = p.photo === "team" && filter === "All";
           const alone = shown.length === 1;
           return (
             <li key={p.photo} className={alone ? "max-w-3xl min-[30rem]:col-span-full" : wide ? "min-[30rem]:col-span-full" : ""}>
               <button type="button" onClick={() => open(i)} className="group block w-full text-left">
-                <span className="block overflow-hidden rounded-md">
+                <span className="block overflow-hidden rounded-card">
                   <Photo
                     name={p.photo}
                     focus={p.focus}
-                    sizes={wide || alone ? "(min-width: 1200px) 1150px, 100vw" : "(min-width: 768px) 370px, (min-width: 480px) 50vw, 100vw"}
+                    sizes={wide || alone ? "(min-width: 1200px) 1150px, 100vw" : "(min-width: 768px) 500px, (min-width: 480px) 60vw, 115vw"}
                     className={`${wide && !alone ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]"} w-full object-cover transition-transform duration-500 ease-calm group-hover:scale-[1.02]`}
                   />
                 </span>

@@ -16,8 +16,8 @@ const fields: Field[] = [
 export default function Membership() {
   return (
     <>
-      <PageHead title={membership.title} intro={membership.intro} />
-      <section className="wrap split pb-14 sm:pb-24">
+      <PageHead title={membership.title} intro={membership.intro} photo="group-seven" focus="50% 32%" />
+      <section className="wrap split pb-20 pt-6 lg:pb-32">
         <h2 className="text-section">Why join</h2>
         <ul className="rows">
           {membership.reasons.map((r) => (
@@ -28,7 +28,7 @@ export default function Membership() {
           ))}
         </ul>
       </section>
-      <section className="band bg-pale">
+      <section className="band arc bg-pale">
         <div className="wrap split" data-reveal>
           <div>
             <h2 className="text-section">How it works</h2>
@@ -47,7 +47,7 @@ export default function Membership() {
           </ol>
         </div>
       </section>
-      <section id="apply" className="band !pb-6">
+      <section id="apply" className="band arc bg-white">
         <div className="wrap split">
           <div>
             <h2 className="text-section">Membership application</h2>

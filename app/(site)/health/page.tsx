@@ -8,13 +8,9 @@ export default function Health() {
   return (
     <>
       <PageHead title={healthIntro.title} intro={healthIntro.text} />
-      <div className="bg-pale py-10 sm:py-16">
-        <div className="wrap">
-          <TopicList />
-        </div>
-      </div>
-      <div className="wrap pb-6 pt-8 sm:pt-10">
+      <div className="wrap space-y-6 pb-16 pt-6 sm:pb-24">
         <DraftNote />
+        <TopicList level="h2" />
       </div>
     </>
   );

@@ -12,11 +12,11 @@ export default function NotFound() {
     <>
       <Header />
       <main id="main" tabIndex={-1}>
-        <PageHead title="We cannot find that page" intro="The link may be old or mistyped. These pages are a good place to start." stack>
-          <ul className="mt-8 max-w-xl border-b border-line">
+        <PageHead title="We cannot find that page" intro="The link may be old or mistyped. These pages are a good place to start.">
+          <ul className="mt-7 max-w-xl border-b border-[#4a5f96]">
             {mainNav.slice(0, 4).map((l) => (
-              <li key={l.href} className="border-t border-line">
-                <Link href={l.href} className="flex min-h-14 items-center text-xl font-bold hover:text-red">{l.label}</Link>
+              <li key={l.href} className="border-t border-[#4a5f96]">
+                <Link href={l.href} className="flex min-h-14 items-center text-xl font-bold hover:underline">{l.label}</Link>
               </li>
             ))}
           </ul>
